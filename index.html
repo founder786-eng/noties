@@ -1,0 +1,60 @@
+
+
+
+    
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guzy Notes</title>
+</head>
+
+<body>
+
+    <h1>🌈 Guzy Notes</h1>
+    <h2>Your colourful notebook!</h2>
+
+    <p>Welcome to Guzy Notes!</p>
+
+    <textarea id="myNote" placeholder="Write your note here..."></textarea>
+
+    <br><br>
+
+    <button onclick="addNote()">Create a Note +</button>
+
+    <div id="notes"></div>
+
+    <script>
+        function addNote() {
+            let note = document.getElementById("myNote").value;
+
+            if (note.trim() === "") {
+                alert("Write something first!");
+                return;
+            }
+
+            let newNote = document.createElement("p");
+            newNote.textContent = note;
+
+            document.getElementById("notes").appendChild(newNote);
+
+            document.getElementById("myNote").value = "";
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h4>founder=sarvansh</h4>
