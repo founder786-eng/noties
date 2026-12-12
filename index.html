@@ -6,10 +6,95 @@
 <html>
 <head>
     <title>Guzy Notes</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #dbeafe, #fce7f3, #ede9fe);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 30px;
+    }
+
+    h1 {
+        color: #9333ea;
+        font-size: 45px;
+    }
+
+    h2 {
+        color: #db2777;
+    }
+
+    p {
+        color: #4b5563;
+        font-size: 18px;
+    }
+
+    button {
+        background: #ec4899;
+        color: white;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 15px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #9333ea;
+    }
+
+    textarea {
+        padding: 15px;
+        border-radius: 12px;
+        border: 2px solid #c084fc;
+        font-size: 16px;
+    }
+
+.note-card {
+    background: white;
+    padding: 20px;
+    margin: 15px auto;
+    border-radius: 18px;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    color: #6b21a8;
+    font-size: 18px;
+}
+
+</style>
+
 </head>
 
 <body>
 
+
+<div class="login-box">
+    <h1>🌈 Guzy Notes</h1>
+    <h2>Welcome back!</h2>
+    <p>Your notes are waiting for you.</p>
+
+    <input
+        type="text"
+        id="username"
+        placeholder="Enter your username"
+    >
+
+    <br><br>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter your password"
+    >
+
+    <br><br>
+
+    <button onclick="login()">LOG IN 🚀</button>
+
+    <p id="loginMessage"></p>
+</div>
+
+<div id="appContent" style="display: none;">
     <h1>🌈 Guzy Notes</h1>
     <h2>Your colourful notebook!</h2>
 
@@ -23,23 +108,61 @@
 
     <div id="notes"></div>
 
+    </div>
     <script>
-        function addNote() {
-            let note = document.getElementById("myNote").value;
+       
+let notes = JSON.parse(localStorage.getItem("guzyNotes")) || [];
 
-            if (note.trim() === "") {
-                alert("Write something first!");
-                return;
-            }
+function saveNotes() {
+    localStorage.setItem("guzyNotes", JSON.stringify(notes));
+}
 
-            let newNote = document.createElement("p");
-            newNote.textContent = note;
+function displayNotes() {
+    let notesContainer = document.getElementById("notes");
+    notesContainer.innerHTML = "";
 
-            document.getElementById("notes").appendChild(newNote);
+    notes.forEach(function(note, index) {
+        let newNote = document.createElement("div");
+        newNote.className = "note-card";
 
-            document.getElementById("myNote").value = "";
-        }
+        let noteText = document.createElement("p");
+        noteText.textContent = note;
+
+        let deleteButton = document.createElement("button");
+        deleteButton.textContent = "🗑️ Delete";
+
+        deleteButton.onclick = function() {
+            notes.splice(index, 1);
+            saveNotes();
+            displayNotes();
+        };
+
+        newNote.appendChild(noteText);
+        newNote.appendChild(deleteButton);
+
+        notesContainer.appendChild(newNote);
+    });
+}
+
+function addNote() {
+    let note = document.getElementById("myNote").value;
+
+    if (note.trim() === "") {
+        alert("Write something first!");
+        return;
+    }
+
+    notes.push(note);
+    saveNotes();
+    displayNotes();
+
+    document.getElementById("myNote").value = "";
+}
+
+displayNotes();
+    </div>
     </script>
+    
 
 </body>
 </html>
