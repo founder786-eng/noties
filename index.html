@@ -8,58 +8,125 @@
     <title>Guzy Notes</title>
 
 <style>
-    body {
-        background: linear-gradient(135deg, #dbeafe, #fce7f3, #ede9fe);
-        font-family: Arial, sans-serif;
-        text-align: center;
-        padding: 30px;
+    
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, #35106b, transparent 40%),
+        radial-gradient(circle at 80% 80%, #102d70, transparent 40%),
+        #080817;
+    color: white;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #853cff;
+    filter: blur(150px);
+    opacity: 0.2;
+    top: -200px;
+    left: -150px;
+    pointer-events: none;
+}
+
+.login-container {
+    position: relative;
+    width: 90%;
+    max-width: 420px;
+    padding: 45px 35px;
+    text-align: center;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 28px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 60px rgba(130,60,255,0.2);
+}
+
+h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #bd8cff, #64caff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+}
+
+.login-container p {
+    color: #c4b8e8;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 13px;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #b8afd1;
+}
+
+input:focus {
+    border-color: #a879ff;
+    box-shadow: 0 0 15px rgba(168,121,255,0.3);
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #873cff, #438bff);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(135,60,255,0.6);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 35px 22px;
     }
 
     h1 {
-        color: #9333ea;
-        font-size: 45px;
+        font-size: 34px;
     }
-
-    h2 {
-        color: #db2777;
-    }
-
-    p {
-        color: #4b5563;
-        font-size: 18px;
-    }
-
-    button {
-        background: #ec4899;
-        color: white;
-        border: none;
-        padding: 14px 25px;
-        border-radius: 15px;
-        font-size: 18px;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background: #9333ea;
-    }
-
-    textarea {
-        padding: 15px;
-        border-radius: 12px;
-        border: 2px solid #c084fc;
-        font-size: 16px;
-    }
-
-.note-card {
-    background: white;
-    padding: 20px;
-    margin: 15px auto;
-    border-radius: 18px;
-    max-width: 400px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    color: #6b21a8;
-    font-size: 18px;
 }
+</style>
+
+
 
 </style>
 
